@@ -44,7 +44,7 @@ A modern, interactive visual flow diagram designer for creating and managing AI 
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/skchakri/ai_flow.git
 cd ai_flow
 ```
 
