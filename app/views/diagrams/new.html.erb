@@ -1,0 +1,101 @@
+<% content_for :title, "New Diagram - AI Flow Designer" %>
+
+<div class="px-4 sm:px-6 lg:px-8 py-8">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Create New AI Flow Diagram</h1>
+      <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+        Design your AI workflow by connecting different nodes and processes.
+      </p>
+    </div>
+
+    <%= form_with model: @diagram, local: true, class: "space-y-6", data: { auto_save: false } do |form| %>
+      <% if @diagram.errors.any? %>
+        <div class="rounded-md bg-red-50 dark:bg-red-900 p-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800 dark:text-red-200">
+                There were errors with your submission:
+              </h3>
+              <div class="mt-2 text-sm text-red-700 dark:text-red-300">
+                <ul role="list" class="list-disc space-y-1 pl-5">
+                  <% @diagram.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <div class="space-y-6">
+            <div>
+              <%= form.label :title, class: "block text-sm font-medium text-gray-700 dark:text-gray-300" %>
+              <div class="mt-1">
+                <%= form.text_field :title, class: "block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm", placeholder: "Enter diagram title" %>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">Design Your Flow</label>
+              
+              <!-- Toolbar -->
+              <div class="mb-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-action="click->drawflow#addInputNode" class="px-3 py-2 text-xs font-medium text-blue-700 bg-blue-100 dark:bg-blue-900 dark:text-blue-200 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800">
+                    + Input Node
+                  </button>
+                  <button type="button" data-action="click->drawflow#addProcessNode" class="px-3 py-2 text-xs font-medium text-green-700 bg-green-100 dark:bg-green-900 dark:text-green-200 rounded-lg hover:bg-green-200 dark:hover:bg-green-800">
+                    + Process Node
+                  </button>
+                  <button type="button" data-action="click->drawflow#addDecisionNode" class="px-3 py-2 text-xs font-medium text-yellow-700 bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-200 rounded-lg hover:bg-yellow-200 dark:hover:bg-yellow-800">
+                    + Decision Node
+                  </button>
+                  <button type="button" data-action="click->drawflow#addOutputNode" class="px-3 py-2 text-xs font-medium text-purple-700 bg-purple-100 dark:bg-purple-900 dark:text-purple-200 rounded-lg hover:bg-purple-200 dark:hover:bg-purple-800">
+                    + Output Node
+                  </button>
+                  <div class="ml-auto flex gap-2">
+                    <button type="button" data-action="click->drawflow#clearDiagram" class="px-3 py-2 text-xs font-medium text-red-700 bg-red-100 dark:bg-red-900 dark:text-red-200 rounded-lg hover:bg-red-200 dark:hover:bg-red-800">
+                      Clear
+                    </button>
+                    <button type="button" data-action="click->drawflow#exportDiagram" class="px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 dark:bg-gray-600 dark:text-gray-200 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-500">
+                      Export JSON
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drawflow Canvas -->
+              <div 
+                data-controller="drawflow" 
+                data-drawflow-data-value=""
+                class="relative bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden"
+                style="height: 500px;"
+              >
+                <div data-drawflow-target="container" class="w-full h-full"></div>
+                <%= form.hidden_field :data, data: { drawflow_target: "data" } %>
+              </div>
+              
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                Use the toolbar buttons to add nodes, then drag to connect them. Right-click on nodes to edit or delete them.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-3">
+        <%= link_to "Cancel", dashboard_path, class: "rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-gray-200 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600" %>
+        <%= form.submit "Create Diagram", class: "rounded-md bg-primary-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600" %>
+      </div>
+    <% end %>
+  </div>
+</div>

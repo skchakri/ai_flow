@@ -1,0 +1,75 @@
+/* Custom styles for light/dark mode toggle */
+.theme-toggle {
+  transition: background-color 0.3s ease;
+}
+
+/* Drawflow styles */
+.drawflow-node {
+  min-width: 150px;
+  max-width: 250px;
+  word-wrap: break-word;
+}
+
+.drawflow-node input {
+  border: 1px solid #d1d5db;
+}
+
+.drawflow .drawflow-node {
+  cursor: move;
+}
+
+.drawflow .drawflow-node:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.drawflow .connection {
+  stroke: #6366f1;
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+.drawflow .connection:hover {
+  stroke: #4f46e5;
+  stroke-width: 3px;
+}
+
+.drawflow .main-path {
+  stroke: #6366f1;
+  stroke-width: 2px;
+  fill: none;
+}
+
+.drawflow .point {
+  cursor: crosshair;
+  stroke: #6366f1;
+  stroke-width: 2;
+  fill: #6366f1;
+}
+
+.drawflow .point:hover {
+  stroke: #4f46e5;
+  fill: #4f46e5;
+}
+
+/* Dark mode styles for Drawflow */
+.dark .drawflow .connection {
+  stroke: #818cf8;
+}
+
+.dark .drawflow .connection:hover {
+  stroke: #a5b4fc;
+}
+
+.dark .drawflow .main-path {
+  stroke: #818cf8;
+}
+
+.dark .drawflow .point {
+  stroke: #818cf8;
+  fill: #818cf8;
+}
+
+.dark .drawflow .point:hover {
+  stroke: #a5b4fc;
+  fill: #a5b4fc;
+}
